@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMNIHISTORIA | Portal Principal</title>
+<meta name="description" content="OMNIH: Del presente al futuro, la historia de todos. Qué es la Omnihistoria y cómo se implementa, fase por fase.">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 240'%3E%3Cpath d='M30,20 Q90,70 30,120 T30,220' fill='none' stroke='%233b7cb3' stroke-width='16' stroke-linecap='round'/%3E%3Cpath d='M90,20 Q30,70 90,120 T90,220' fill='none' stroke='%23eab308' stroke-width='16' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --canvas:#edf2f7; --ink:#0f172a; --muted:#64748b; --gold:#c5a059;
+  --green:#10b981; --blue:#0284c7; --line:#e2e8f0; --card:#fff;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--canvas);color:var(--ink);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.ico{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.94);backdrop-filter:blur(8px)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:.04em}
+.brand svg{width:20px;height:40px}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{color:#cbd5e1;text-decoration:none;font-size:.9rem;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.links a.go{background:var(--gold);color:var(--ink);font-weight:700}
+
+/* HERO */
+.hero{background:radial-gradient(900px 500px at 85% 40%,#1e3a5f 0%,transparent 60%),var(--ink);color:#fff;padding:72px 0 80px;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;letter-spacing:.01em;color:var(--gold)}
+.hero .slogan{font-family:var(--serif);font-size:clamp(1.15rem,2.6vw,1.6rem);margin:18px 0 14px;color:#f1f5f9}
+.hero p{max-width:52ch;color:#cbd5e1}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.95rem;border:1.5px solid transparent}
+.btn.gold{background:var(--gold);color:var(--ink)}
+.btn.ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn:hover{filter:brightness(1.08)}
+.helix{width:min(260px,60vw);justify-self:center}
+.helix path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease-out forwards}
+.helix path+path{animation-delay:.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* SECCIONES */
+section{padding:72px 0}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin-bottom:10px}
+.lead{color:var(--muted);max-width:62ch;margin-bottom:36px}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g5{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{font-size:1.02rem;margin:12px 0 6px}
+.card p{color:var(--muted);font-size:.93rem}
+.chip{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--ink);color:var(--gold)}
+.chip.b{color:#7dd3fc}.chip.g{color:#6ee7b7}
+
+/* ÍNDICE */
+.index{padding-top:56px}
+.tile{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;transition:transform .15s,border-color .15s}
+.tile:hover{transform:translateY(-3px);border-color:var(--gold)}
+.tile strong{display:block;margin:12px 0 2px}
+.tile span{color:var(--muted);font-size:.88rem;display:block}
+
+/* DEFINICIÓN */
+.def{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.def blockquote{font-family:var(--serif);font-size:1.25rem;line-height:1.5;border-left:4px solid var(--gold);padding-left:20px}
+.def .side{display:grid;gap:14px}
+.row{display:flex;gap:14px;align-items:flex-start}
+.row h3{font-size:1rem;margin-bottom:2px}.row p{color:var(--muted);font-size:.92rem}
+
+/* FASES */
+.phases{background:var(--card);border-block:1px solid var(--line)}
+.timeline{position:relative;display:grid;gap:22px;padding-left:76px}
+.timeline::before{content:"";position:absolute;left:23px;top:8px;bottom:8px;width:6px;border-radius:3px;background:linear-gradient(#b03a8a,#704fa0,#3b7cb3,#4aa47a)}
+.ph{position:relative;background:var(--canvas);border-radius:18px;padding:20px 22px}
+.ph .chip{position:absolute;left:-76px;top:14px;width:52px;height:52px;border-radius:50%;border:4px solid var(--card)}
+.ph h3{font-size:1.08rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ph h3 small{font-size:.78rem;font-weight:600;background:var(--green);color:#fff;border-radius:999px;padding:2px 10px}
+.ph ul{margin:8px 0 0 18px;color:var(--muted);font-size:.93rem}
+
+/* ARTÍCULOS: foto opcional (formato celular), título y contenido */
+.arts{max-width:680px;margin:0 auto}
+.art{padding-bottom:44px;margin-bottom:44px;border-bottom:1px solid var(--line)}
+.art:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.art .foto{width:min(100%,340px);aspect-ratio:4/5;margin:0 auto 22px;border-radius:20px;overflow:hidden;background:var(--line)}
+.art .foto img{width:100%;height:100%;object-fit:cover;display:block}
+.art h3{font-family:var(--serif);font-weight:400;font-size:clamp(1.5rem,3.5vw,2rem);line-height:1.2;margin-bottom:14px}
+.art .texto{font-family:var(--serif);font-size:1.08rem;line-height:1.75}
+.art .texto p+p{margin-top:1em}
+
+/* GALERÍA (fotos y gráficas en la carpeta img) */
+.gal{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.slot{position:relative;aspect-ratio:16/10;background:linear-gradient(135deg,#e2e8f0,#f1f5f9)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fig figcaption{padding:14px 18px;color:var(--muted);font-size:.92rem}
+
+/* BETA */
+.beta{background:var(--ink);color:#fff}
+.beta .lead{color:#cbd5e1}
+.beta .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
+.beta .card p{color:#cbd5e1}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.facts span{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 16px;font-size:.9rem}
+.facts .ico{width:18px;height:18px;color:var(--gold)}
+
+/* PIE */
+footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.88rem}
+footer a{margin:0 8px}
+
+@media(max-width:760px){
+  .hero .wrap,.def{grid-template-columns:1fr}
+  .hero{padding:48px 0 56px}.helix{order:-1;width:120px}
+  section{padding:52px 0}
+  .links a:not(.go){display:none}
+  .timeline{padding-left:64px}.ph .chip{left:-64px}
+}
+@media(prefers-reduced-motion:reduce){
+  .helix path{animation:none;stroke-dashoffset:0}
+  html{scroll-behavior:auto}.tile{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- SPRITE DE ICONOS -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b03a8a"/><stop offset=".35" stop-color="#704fa0"/><stop offset=".7" stop-color="#3b7cb3"/><stop offset="1" stop-color="#4aa47a"/></linearGradient>
+    <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d95438"/><stop offset="1" stop-color="#eab308"/></linearGradient>
+    <symbol id="helix" viewBox="0 0 120 240"><path d="M30,20 Q90,70 30,120 T30,220" fill="none" stroke="url(#gA)" stroke-width="16" stroke-linecap="round"/><path d="M90,20 Q30,70 90,120 T90,220" fill="none" stroke="url(#gB)" stroke-width="16" stroke-linecap="round"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
+    <symbol id="i-seal" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5l4.5-5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8l1.8 2.2L16 12l-2.2 1.8L12 16l-1.8-2.2L8 12l2.2-1.8z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7"/></symbol>
+    <symbol id="i-net" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M12 7v4M12 11l-6 5M12 11l6 5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-door" viewBox="0 0 24 24"><path d="M14 4h5v16h-5"/><path d="M4 12h10M10 8l4 4-4 4"/></symbol>
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-9 9"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+  </defs>
+</svg>
+
+<!-- NAVEGACIÓN -->
+<nav class="nav" aria-label="Principal">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#helix"/></svg>OMNIH</a>
+    <div class="links">
+      <a href="#que-es">Qué es</a>
+      <a href="#pilares">Pilares</a>
+      <a href="#fases">Fases</a>
+      <a href="#articulos" id="nav-articulos">Artículos</a>
+      <a href="#beta">Beta</a>
+      <a class="go" href="https://omnihistoria-v2.vercel.app">Entrar a la app</a>
+    </div>
+  </div>
+</nav>
+
+<!-- INICIO -->
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>OMNIHISTORIA</h1>
+      <p class="slogan">OMNIH: Del presente al futuro, la historia de todos</p>
+      <p>Un protocolo para resguardar la memoria digital de interés omnihistórico, conectando personas georreferenciadas y garantizando su preservación con migración tecnológica continua.</p>
+      <div class="cta">
+        <a class="btn gold" href="#fases">Ver las fases</a>
+        <a class="btn ghost" href="https://omnihistoria-v2.vercel.app"><svg class="ico" style="width:18px;height:18px"><use href="#i-door"/></svg>Entrar a la app</a>
+      </div>
+    </div>
+    <svg class="helix" viewBox="0 0 120 240" aria-hidden="true">
+      <path pathLength="1" d="M30,20 Q90,70 30,120 T30,220" fill="none" stroke="url(#gA)" stroke-width="16" stroke-linecap="round"/>
+      <path pathLength="1" d="M90,20 Q30,70 90,120 T90,220" fill="none" stroke="url(#gB)" stroke-width="16" stroke-linecap="round"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+<!-- ÍNDICE -->
+<section class="index" aria-label="Índice">
+  <div class="wrap">
+    <div class="grid g5">
+      <a class="tile" href="#que-es"><svg class="ico"><use href="#i-book"/></svg><strong>Qué es</strong><span>La historia de todos</span></a>
+      <a class="tile" href="#pilares"><svg class="ico"><use href="#i-seal"/></svg><strong>Pilares</strong><span>Sello, privacidad, IA</span></a>
+      <a class="tile" href="#fases"><svg class="ico"><use href="#i-layers"/></svg><strong>Fases</strong><span>Cinco etapas</span></a>
+      <a class="tile" href="#articulos" id="tile-articulos"><svg class="ico"><use href="#i-pen"/></svg><strong>Artículos</strong><span>Relatos y novedades</span></a>
+      <a class="tile" href="#galeria" id="tile-galeria"><svg class="ico"><use href="#i-image"/></svg><strong>Galería</strong><span>Fotos y gráficas</span></a>
+      <a class="tile" href="#beta"><svg class="ico"><use href="#i-flask"/></svg><strong>Beta</strong><span>Probar el Repertorio</span></a>
+      <a class="tile" href="https://omnihistoria-v2.vercel.app"><svg class="ico"><use href="#i-door"/></svg><strong>La app</strong><span>Ingresar o registrarse</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ ES -->
+<section id="que-es">
+  <div class="wrap">
+    <h2>Qué es la Omnihistoria</h2>
+    <p class="lead">No es un ejercicio folclórico del pasado: es la historia del futuro, hecha en tiempo presente.</p>
+    <div class="def">
+      <blockquote>La Omnihistoria es la historia de todos, gracias a las tecnologías del formato digital y potenciada por la inteligencia artificial.</blockquote>
+      <div class="side">
+        <div class="row"><div class="chip"><svg class="ico"><use href="#i-users"/></svg></div><div><h3>Tesela</h3><p>Nombre de cada persona que se incorpora. Número de usuarios = número de teselas.</p></div></div>
+        <div class="row"><div class="chip b"><svg class="ico"><use href="#i-globe"/></svg></div><div><h3>Georreferenciada</h3><p>Cada tesela se ubica en el mapa y suma a la cobertura global.</p></div></div>
+        <div class="row"><div class="chip g"><svg class="ico"><use href="#i-spark"/></svg></div><div><h3>Información confiable</h3><p>Un repertorio pensado para que la IA trabaje con certezas.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PILARES -->
+<section id="pilares" style="padding-top:0">
+  <div class="wrap">
+    <h2>Pilares</h2>
+    <p class="lead">Lo que sostiene a OMNIH, de principio a fin.</p>
+    <div class="grid g3">
+      <div class="card"><div class="chip"><svg class="ico"><use href="#i-seal"/></svg></div><h3>Sello e integridad</h3><p>Cada documento recibe un sello con hash y marca de tiempo, para comprobar que no ha sido alterado.</p></div>
+      <div class="card"><div class="chip b"><svg class="ico"><use href="#i-lock"/></svg></div><h3>Privacidad</h3><p>El contenido personal o familiar no lo ve nadie más. Solo se hacen visibles los sellos, salvo que el autor lo certifique como público.</p></div>
+      <div class="card"><div class="chip g"><svg class="ico"><use href="#i-spark"/></svg></div><h3>IA en cada interfaz</h3><p>Orienta, contextualiza y da coherencia en tiempo y espacio a los relatos que se construyen.</p></div>
+      <div class="card"><div class="chip"><svg class="ico"><use href="#i-layers"/></svg></div><h3>Migración tecnológica</h3><p>Los formatos que caen en obsolescencia se migran, para que la memoria siga siendo legible.</p></div>
+      <div class="card"><div class="chip b"><svg class="ico"><use href="#i-chat"/></svg></div><h3>Relato en comunidad</h3><p>Varias personas construyen a la vez un relato con textos, fotos y videos sobre un mismo hecho.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FASES -->
+<section class="phases" id="fases">
+  <div class="wrap">
+    <h2>Fases de implementación</h2>
+    <p class="lead">Cinco etapas, de la prueba en beta hasta la comunidad DAO en web 3.</p>
+    <div class="timeline">
+      <article class="ph"><div class="chip"><svg class="ico"><use href="#i-flask"/></svg></div>
+        <h3>Fase 1 · Beta <small>En curso</small></h3>
+        <ul><li>Probar el código y la capacidad de respuesta a la demanda.</li><li>Hasta 1.000 personas por invitación.</li><li>Donaciones voluntarias para reunir el capital semilla de la fase alfa.</li></ul></article>
+      <article class="ph"><div class="chip b"><svg class="ico"><use href="#i-net"/></svg></div>
+        <h3>Fase 2 · Web 2</h3>
+        <ul><li>Dominios, hosting y nube.</li><li>Nodos espejo.</li><li>Adaptación de la herramienta.</li></ul></article>
+      <article class="ph"><div class="chip g"><svg class="ico"><use href="#i-pen"/></svg></div>
+        <h3>Fase 3 · Pruebas de alfa</h3>
+        <ul><li>Se ponen a prueba las capacidades de la herramienta ya adaptada.</li></ul></article>
+      <article class="ph"><div class="chip"><svg class="ico"><use href="#i-globe"/></svg></div>
+        <h3>Fase 4 · Alfa de uso público</h3>
+        <ul><li>La herramienta se abre al público en web 2.</li></ul></article>
+      <article class="ph"><div class="chip b"><svg class="ico"><use href="#i-cube"/></svg></div>
+        <h3>Fase 5 · Web 3 y DAO</h3>
+        <ul><li>Libro blanco.</li><li>Comunidad DAO con token propio.</li><li>Sello propio y respaldo en web 3 de los sellos de tiempo.</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<!-- ARTÍCULOS -->
+<section id="articulos">
+  <div class="wrap">
+    <h2>Artículos</h2>
+    <div class="arts" id="arts" style="margin-top:32px">
+      <!--
+      PLANTILLA: copia desde <article> hasta </article> y pégala debajo de este comentario (el más nuevo arriba).
+      Sube la foto a la carpeta img. Para un artículo sin foto, borra la línea <div class="foto">.
+      <article class="art">
+        <div class="foto"><img src="img/articulo-1.jpg" alt="Descripción de la foto" loading="lazy" onerror="this.parentNode.remove()"></div>
+        <h3>Título del artículo</h3>
+        <div class="texto">
+          <p>Primer párrafo.</p>
+          <p>Segundo párrafo.</p>
+        </div>
+      </article>
+      -->
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA: para agregar una foto o gráfica, sube el archivo a la carpeta img y copia un bloque <figure> -->
+<section id="galeria">
+  <div class="wrap">
+    <h2>Galería</h2>
+    <p class="lead">Imágenes y gráficas de la Omnihistoria.</p>
+    <div class="grid gal">
+      <!-- CAMBIAR AQUÍ: nombre del archivo (src), descripción (alt) y pie de foto (figcaption) -->
+      <figure class="fig">
+        <div class="slot"><img src="img/foto-1.jpg" alt="Descripción de la imagen 1" loading="lazy" onerror="this.closest('figure').remove()"></div>
+        <figcaption>Pie de la imagen 1</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="slot"><img src="img/foto-2.jpg" alt="Descripción de la imagen 2" loading="lazy" onerror="this.closest('figure').remove()"></div>
+        <figcaption>Pie de la imagen 2</figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="slot"><img src="img/grafica-1.png" alt="Descripción de la gráfica 1" loading="lazy" onerror="this.closest('figure').remove()"></div>
+        <figcaption>Pie de la gráfica 1</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- BETA -->
+<section class="beta" id="beta">
+  <div class="wrap">
+    <h2>La beta: una invitación a probar</h2>
+    <p class="lead">Buscamos mil soñadores e idealistas que quieran hacer de la historia un hecho democrático y posible en tiempo presente.</p>
+    <div class="grid g3">
+      <div class="card"><div class="chip"><svg class="ico"><use href="#i-flask"/></svg></div><h3>Probar el Repertorio</h3><p>Usa la herramienta, mira cómo responde y decide si te gusta.</p></div>
+      <div class="card"><div class="chip b"><svg class="ico"><use href="#i-chat"/></svg></div><h3>Dar recomendaciones</h3><p>Tus sugerencias llegan directo al administrador.</p></div>
+      <div class="card"><div class="chip g"><svg class="ico"><use href="#i-star"/></svg></div><h3>Ser fundador</h3><p>Al implementarse la fase alfa, quienes cumplan las condiciones podrán ser denominados fundadores, con su consentimiento.</p></div>
+      <div class="card"><div class="chip"><svg class="ico"><use href="#i-heart"/></svg></div><h3>Aportar al arranque</h3><p>Las donaciones voluntarias ayudan a pasar a la fase alfa y a establecer sus categorías.</p></div>
+    </div>
+    <div class="facts">
+      <span><svg class="ico"><use href="#i-users"/></svg>Hasta 1.000 teselas</span>
+      <span><svg class="ico"><use href="#i-flag"/></svg>Solo personas mayores de edad</span>
+      <span><svg class="ico"><use href="#i-book"/></svg>Resúmenes de proyectos historiográficos</span>
+      <span><svg class="ico"><use href="#i-phone"/></svg>El original queda en tu dispositivo</span>
+    </div>
+    <div class="cta"><a class="btn gold" href="https://omnihistoria-v2.vercel.app"><svg class="ico" style="width:18px;height:18px"><use href="#i-door"/></svg>Entrar a la app</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Repertorio de Legado de la OMNIHISTORIA. Servicio comunitario (DAO) de uso Público Global, todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<style>.gtranslate_wrapper{position:fixed;bottom:10px;right:10px;z-index:9999}</style>
+<div class="gtranslate_wrapper"></div>
+<script>
+window.gtranslateSettings={"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","en","fr","pt","de","it","zh-CN","ar","ru","ja","hi","bn","ur","ko","tr","nl","pl","uk","qu","gn"],"wrapper_selector":".gtranslate_wrapper"};
+</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
+<script>
+window.addEventListener('load',function(){
+  [['#arts .art','articulos'],['#galeria .fig','galeria']].forEach(function(x){
+    if(!document.querySelector(x[0])){
+      ['',  'tile-','nav-'].forEach(function(p){var e=document.getElementById(p+x[1]);if(e)e.remove();});
+    }
+  });
+});
+</script>
+</body>
+</html>
