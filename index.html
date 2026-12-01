@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OMNIHISTORIA | Portal Principal</title>
 <meta name="description" content="OMNIH: Del presente al futuro, la historia de todos. Qué es la Omnihistoria y cómo se implementa, fase por fase.">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 240'%3E%3Cpath d='M30,20 Q90,70 30,120 T30,220' fill='none' stroke='%233b7cb3' stroke-width='16' stroke-linecap='round'/%3E%3Cpath d='M90,20 Q30,70 90,120 T90,220' fill='none' stroke='%23eab308' stroke-width='16' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
@@ -22,25 +22,25 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 
 /* NAV */
-.nav{position:sticky;top:0;z-index:20;background:rgba(15,23,42,.94);backdrop-filter:blur(8px)}
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(8px)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;letter-spacing:.04em}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.04em;background:linear-gradient(180deg,#fef08a 0%,#eab308 35%,#ca8a04 70%,#854d0e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .brand svg{width:20px;height:40px}
 .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
-.links a{color:#cbd5e1;text-decoration:none;font-size:.9rem;padding:8px 12px;border-radius:999px;white-space:nowrap}
-.links a:hover{background:rgba(255,255,255,.1);color:#fff}
-.links a.go{background:var(--gold);color:var(--ink);font-weight:700}
+.links a{color:var(--muted);text-decoration:none;font-size:.9rem;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.links a:hover{background:var(--canvas);color:var(--ink)}
+.links a.go,.links a.go:hover{background:var(--gold);color:var(--ink);font-weight:700}
 
 /* HERO */
-.hero{background:radial-gradient(900px 500px at 85% 40%,#1e3a5f 0%,transparent 60%),var(--ink);color:#fff;padding:72px 0 80px;overflow:hidden}
+.hero{background:radial-gradient(900px 500px at 85% 40%,#e0f2fe 0%,transparent 65%),#fff;border-bottom:1px solid var(--line);color:var(--ink);padding:72px 0 80px;overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:32px;align-items:center}
-.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;letter-spacing:.01em;color:var(--gold)}
-.hero .slogan{font-family:var(--serif);font-size:clamp(1.15rem,2.6vw,1.6rem);margin:18px 0 14px;color:#f1f5f9}
-.hero p{max-width:52ch;color:#cbd5e1}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.05;letter-spacing:.01em;background:linear-gradient(180deg,#eab308 0%,#ca8a04 55%,#854d0e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .slogan{font-family:var(--serif);font-size:clamp(1.15rem,2.6vw,1.6rem);margin:18px 0 14px;color:var(--ink)}
+.hero p{max-width:52ch;color:var(--muted)}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.95rem;border:1.5px solid transparent}
 .btn.gold{background:var(--gold);color:var(--ink)}
-.btn.ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:#fff}
 .btn:hover{filter:brightness(1.08)}
 .helix{width:min(260px,60vw);justify-self:center}
 .helix path{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s ease-out forwards}
@@ -102,12 +102,12 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,4vw,2.4rem);l
 .fig figcaption{padding:14px 18px;color:var(--muted);font-size:.92rem}
 
 /* BETA */
-.beta{background:var(--ink);color:#fff}
-.beta .lead{color:#cbd5e1}
-.beta .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
-.beta .card p{color:#cbd5e1}
+.beta{background:var(--card);border-block:1px solid var(--line)}
+.beta .lead{color:var(--muted)}
+.beta .card{background:var(--canvas);border-color:var(--line)}
+.beta .card p{color:var(--muted)}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.facts span{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 16px;font-size:.9rem}
+.facts span{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--canvas);border-radius:999px;padding:8px 16px;font-size:.9rem}
 .facts .ico{width:18px;height:18px;color:var(--gold)}
 
 /* PIE */
@@ -134,7 +134,7 @@ footer a{margin:0 8px}
   <defs>
     <linearGradient id="gA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b03a8a"/><stop offset=".35" stop-color="#704fa0"/><stop offset=".7" stop-color="#3b7cb3"/><stop offset="1" stop-color="#4aa47a"/></linearGradient>
     <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d95438"/><stop offset="1" stop-color="#eab308"/></linearGradient>
-    <symbol id="helix" viewBox="0 0 120 240"><path d="M30,20 Q90,70 30,120 T30,220" fill="none" stroke="url(#gA)" stroke-width="16" stroke-linecap="round"/><path d="M90,20 Q30,70 90,120 T90,220" fill="none" stroke="url(#gB)" stroke-width="16" stroke-linecap="round"/></symbol>
+    <symbol id="helix" viewBox="-20 0 160 240"><path d="M30,20 Q90,70 30,120 T30,220" fill="none" stroke="url(#gA)" stroke-width="16" stroke-linecap="round"/><path d="M90,20 Q30,70 90,120 T90,220" fill="none" stroke="url(#gB)" stroke-width="16" stroke-linecap="round"/></symbol>
     <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></symbol>
     <symbol id="i-seal" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9c-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5l4.5-5"/></symbol>
     <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/></symbol>
@@ -183,7 +183,7 @@ footer a{margin:0 8px}
         <a class="btn ghost" href="https://omnihistoria-v2.vercel.app"><svg class="ico" style="width:18px;height:18px"><use href="#i-door"/></svg>Entrar a la app</a>
       </div>
     </div>
-    <svg class="helix" viewBox="0 0 120 240" aria-hidden="true">
+    <svg class="helix" viewBox="-20 0 160 240" aria-hidden="true">
       <path pathLength="1" d="M30,20 Q90,70 30,120 T30,220" fill="none" stroke="url(#gA)" stroke-width="16" stroke-linecap="round"/>
       <path pathLength="1" d="M90,20 Q30,70 90,120 T90,220" fill="none" stroke="url(#gB)" stroke-width="16" stroke-linecap="round"/>
     </svg>
@@ -271,7 +271,7 @@ footer a{margin:0 8px}
       PLANTILLA: copia desde <article> hasta </article> y pégala debajo de este comentario (el más nuevo arriba).
       Sube la foto a la carpeta img. Para un artículo sin foto, borra la línea <div class="foto">.
       <article class="art">
-        <div class="foto"><img src="img/articulo-1.jpg" alt="Descripción de la foto" loading="lazy" onerror="this.parentNode.remove()"></div>
+        <div class="foto"><img src="img/articulo-1.jpg" alt="Descripción de la foto" onerror="this.parentNode.remove()"></div>
         <h3>Título del artículo</h3>
         <div class="texto">
           <p>Primer párrafo.</p>
@@ -291,15 +291,15 @@ footer a{margin:0 8px}
     <div class="grid gal">
       <!-- CAMBIAR AQUÍ: nombre del archivo (src), descripción (alt) y pie de foto (figcaption) -->
       <figure class="fig">
-        <div class="slot"><img src="img/foto-1.jpg" alt="Descripción de la imagen 1" loading="lazy" onerror="this.closest('figure').remove()"></div>
+        <div class="slot"><img src="img/foto-1.jpg" alt="Descripción de la imagen 1" onerror="this.closest('figure').remove()"></div>
         <figcaption>Pie de la imagen 1</figcaption>
       </figure>
       <figure class="fig">
-        <div class="slot"><img src="img/foto-2.jpg" alt="Descripción de la imagen 2" loading="lazy" onerror="this.closest('figure').remove()"></div>
+        <div class="slot"><img src="img/foto-2.jpg" alt="Descripción de la imagen 2" onerror="this.closest('figure').remove()"></div>
         <figcaption>Pie de la imagen 2</figcaption>
       </figure>
       <figure class="fig">
-        <div class="slot"><img src="img/grafica-1.png" alt="Descripción de la gráfica 1" loading="lazy" onerror="this.closest('figure').remove()"></div>
+        <div class="slot"><img src="img/grafica-1.png" alt="Descripción de la gráfica 1" onerror="this.closest('figure').remove()"></div>
         <figcaption>Pie de la gráfica 1</figcaption>
       </figure>
     </div>
