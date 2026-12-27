@@ -114,6 +114,11 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(1.7rem,4vw,2.4rem);l
 footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.88rem}
 footer a{margin:0 8px}
 
+/* VOLVER AL INICIO (abajo a la derecha) */
+.subir{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--ink);border:1.5px solid var(--gold);box-shadow:0 4px 14px rgba(15,23,42,.15);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.subir.visible{opacity:.92;visibility:visible}
+.subir .ico{width:20px;height:20px}
+
 @media(max-width:760px){
   .hero .wrap,.def{grid-template-columns:1fr}
   .hero{padding:48px 0 56px}.helix{order:-1;width:120px}
@@ -123,7 +128,7 @@ footer a{margin:0 8px}
 }
 @media(prefers-reduced-motion:reduce){
   .helix path{animation:none;stroke-dashoffset:0}
-  html{scroll-behavior:auto}.tile{transition:none}
+  html{scroll-behavior:auto}.tile,.subir{transition:none}
 }
 </style>
 </head>
@@ -334,12 +339,23 @@ footer a{margin:0 8px}
   </div>
 </footer>
 
-<style>.gtranslate_wrapper{position:fixed;bottom:10px;right:10px;z-index:9999}</style>
+<a class="subir" id="subir" href="#inicio" aria-label="Volver al inicio" title="Volver al inicio"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+
+<!-- TRADUCTOR: debajo de "Entrar a la app"; sube con el texto y pasa bajo la cabecera -->
+<style>.gtranslate_wrapper{position:absolute;top:68px;right:max(20px,calc((100% - 1080px)/2 + 20px));z-index:15}</style>
 <div class="gtranslate_wrapper"></div>
 <script>
 window.gtranslateSettings={"default_language":"es","native_language_names":true,"detect_browser_language":true,"languages":["es","en","fr","pt","de","it","zh-CN","ar","ru","ja","hi","bn","ur","ko","tr","nl","pl","uk","qu","gn"],"wrapper_selector":".gtranslate_wrapper"};
 </script>
 <script src="https://cdn.gtranslate.net/widgets/latest/dropdown.js" defer></script>
+<script>
+(function(){
+  var b=document.getElementById('subir');
+  function ver(){b.classList.toggle('visible',window.scrollY>500);}
+  window.addEventListener('scroll',ver,{passive:true});
+  ver();
+})();
+</script>
 <script>
 window.addEventListener('load',function(){
   [['#arts .art','articulos'],['#galeria .fig','galeria']].forEach(function(x){
